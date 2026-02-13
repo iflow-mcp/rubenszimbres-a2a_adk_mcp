@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_rubenszimbres-a2a_adk_mcp"
+version = "0.1.0"
+description = "A security-focused MCP server with SQL query capabilities and A2A protocol integration"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+authors = [
+    {name = "iflow", email = "iflow@example.com"}
+]
+keywords = ["mcp", "security", "sql", "a2a", "agent"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "fastapi>=0.95.0",
+    "google-generativeai==0.8.4",
+    "google-adk==0.1.0",
+    "google-auth==2.38.0",
+    "google-cloud-dlp==3.28.0",
+    "google-cloud-secret-manager==2.23.2",
+    "pandas==2.2.3",
+    "langchain==0.3.19",
+    "langchain-google-genai==2.0.10",
+    "langchain-community==0.3.18",
+    "mcp==1.6.0",
+    "loguru",
+    "python-dotenv",
+]
+
+[project.scripts]
+a2a-mcp-server = "servers.server_mcp:main"
+
+[project.urls]
+Homepage = "https://github.com/iflow-mcp/rubenszimbres-a2a_adk_mcp"
+Repository = "https://github.com/RubensZimbres/A2A_ADK_MCP"
+
+[tool.setuptools]
+packages = ["agents", "servers", "clients", "utilities", "evaluation"]
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.txt", "*.json"]

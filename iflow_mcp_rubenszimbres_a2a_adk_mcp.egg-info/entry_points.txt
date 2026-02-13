@@ -1,0 +1,2 @@
+[console_scripts]
+a2a-mcp-server = servers.server_mcp:main
